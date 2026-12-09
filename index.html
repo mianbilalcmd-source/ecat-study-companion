@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111c33">
+<meta name="description" content="Your personal ECAT study planner, tracker and free learning resources.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<title>ECAT Study Companion</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--text:#172033;--muted:#64748b;--line:#e5eaf2;--blue:#315ee8;--blue2:#eaf0ff;--green:#16845b;--orange:#c46a12;--shadow:0 8px 28px rgba(22,34,58,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#111c33;color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:8px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 25px}.logo{width:40px;height:40px;border-radius:13px;background:#315ee8;display:grid;place-items:center;font-size:21px}.brand b{display:block;font-size:15px}.brand small{color:#aab7d0}.nav{border:0;background:transparent;color:#c5cee0;text-align:left;padding:12px 13px;border-radius:10px;font-size:14px;cursor:pointer}.nav.active,.nav:hover{background:#263653;color:#fff}.side-note{margin-top:auto;background:#1b2a47;padding:14px;border-radius:13px;color:#cbd5e1;font-size:12px}.main{flex:1;min-width:0;padding:28px clamp(16px,4vw,48px);max-width:1500px;margin:0 auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.eyebrow{color:var(--blue);font-weight:700;font-size:11px;letter-spacing:1.4px}.top h1{font-size:27px;margin:3px 0}.date{color:var(--muted);font-size:13px}.target{background:#e9efff;color:#274bc1;padding:10px 14px;border-radius:12px;font-weight:700;font-size:13px;white-space:nowrap}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:27px;font-weight:750;margin:5px 0}.stat-foot{color:var(--muted);font-size:11px}.icon{font-size:20px;float:right}.layout{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr)}h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px}.progress{height:8px;background:#edf1f7;border-radius:30px;overflow:hidden}.progress span{display:block;height:100%;background:var(--blue);border-radius:30px}.subject-row{margin:15px 0}.subject-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.task input{margin-top:4px;accent-color:var(--blue);width:16px;height:16px}.task.done .task-title{text-decoration:line-through;color:#8792a5}.task-title{font-weight:600;font-size:13px}.task-meta{font-size:11px;color:var(--muted)}button,.btn{border:0;background:var(--blue);color:white;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer;font-size:13px}button.secondary{background:#edf1f8;color:#34415b}button.ghost{background:transparent;color:var(--blue);padding:6px}.actions{display:flex;gap:8px;flex-wrap:wrap}.input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);font:inherit;font-size:13px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:650;margin-bottom:5px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-card{border-top:4px solid var(--accent)}.subject-card .big{font-size:23px;font-weight:750}.resource{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.resource:last-child{border:0}.resource a{color:var(--blue);font-weight:650;text-decoration:none;font-size:13px}.resource a:hover{text-decoration:underline}.timer{text-align:center;padding:25px 10px}.clock{font-size:54px;font-weight:800;letter-spacing:2px;margin:12px 0}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#eef3ff;color:#3454bb;font-size:11px;font-weight:700}.notice{padding:12px;border-radius:11px;background:#fff8e9;color:#87500d;font-size:12px;margin-top:12px}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}.toast{position:fixed;bottom:20px;right:20px;background:#172033;color:white;padding:12px 16px;border-radius:11px;box-shadow:var(--shadow);display:none;z-index:5}.chartbar{height:150px;display:flex;align-items:end;gap:12px;padding:10px 5px 0}.barcol{flex:1;text-align:center;font-size:10px;color:var(--muted)}.bar{background:#8da7f7;border-radius:6px 6px 0 0;min-height:3px;margin:0 auto 6px;width:min(34px,80%)}.footer{margin-top:25px;text-align:center;color:#8792a5;font-size:11px}
+@media(max-width:900px){.sidebar{width:190px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:12px;display:block}.brand{padding:0 5px 10px}.sidebar nav{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;padding:9px}.side-note{display:none}.main{padding:18px 13px}.top h1{font-size:22px}.target{font-size:11px}.subject-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">🎓</div><div><b>ECAT Companion</b><small>Study smarter • 2027</small></div></div>
+  <nav id="nav">
+    <button class="nav active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+    <button class="nav" data-page="planner">☑ &nbsp; Study planner</button>
+    <button class="nav" data-page="subjects">▤ &nbsp; Subjects & chapters</button>
+    <button class="nav" data-page="timer">◷ &nbsp; Focus timer</button>
+    <button class="nav" data-page="resources">↗ &nbsp; Free resources</button>
+    <button class="nav" data-page="progress">▥ &nbsp; Progress & scores</button>
+    <button class="nav" data-page="settings">⚙ &nbsp; Reminders & settings</button>
+  </nav>
+  <div class="side-note"><b>Keep showing up.</b><br>Small focused sessions build a strong ECAT score. Your data is saved in this browser on this laptop.</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">YOUR PERSONAL STUDY SPACE</div><h1 id="greeting">Good evening!</h1><div class="date" id="today"></div></div><div class="target">🎯 Target: 300+/400</div></header>
+
+<section class="page active" id="dashboard">
+  <div class="grid stats">
+    <div class="card"><span class="icon">📚</span><div class="stat-label">Study time today</div><div class="stat-value" id="todayTime">0m</div><div class="stat-foot">Tracked with focus timer</div></div>
+    <div class="card"><span class="icon">☑️</span><div class="stat-label">Tasks completed</div><div class="stat-value" id="taskCount">0/0</div><div class="stat-foot">Today's study checklist</div></div>
+    <div class="card"><span class="icon">🧠</span><div class="stat-label">MCQs attempted</div><div class="stat-value" id="mcqCount">0</div><div class="stat-foot">Total recorded attempts</div></div>
+    <div class="card"><span class="icon">📈</span><div class="stat-label">Latest mock score</div><div class="stat-value" id="latestScore">—</div><div class="stat-foot">Out of 400</div></div>
+  </div>
+  <div class="grid layout">
+    <div class="card"><h2>Today's study checklist</h2><div class="muted small">Tick each task when you finish it. Add your own tasks in Study planner.</div><div id="dashTasks"></div><div class="actions" style="margin-top:12px"><button class="secondary" onclick="showPage('planner')">Open planner</button></div></div>
+    <div class="card"><h2>Subject progress</h2><div class="muted small">Completed chapters / chapters added</div><div id="dashSubjects"></div><div class="notice">Tip: understand the concept first, then practise timed MCQs and review every mistake.</div></div>
+  </div>
+</section>
+
+<section class="page" id="planner">
+  <div class="grid layout">
+    <div class="card"><h2>Daily study plan</h2><p class="muted small">Your starter routine is 3 hours 45 minutes. Edit or add tasks any time.</p><div id="taskList"></div></div>
+    <div class="card"><h2>Add a study task</h2>
+      <div class="field"><label>Task name</label><input class="input" id="taskName" placeholder="e.g. Practise trigonometry MCQs"></div>
+      <div class="formrow"><div class="field"><label>Subject</label><select id="taskSubject"><option>Mathematics</option><option>Physics</option><option>Computer Science</option><option>English</option><option>Revision</option></select></div><div class="field"><label>Duration (minutes)</label><input class="input" id="taskDuration" type="number" min="5" value="30"></div></div>
+      <button onclick="addTask()">+ Add task</button>
+      <div class="notice">A realistic plan beats an overloaded timetable. Aim for consistency and adjust your daily workload.</div>
+  </div></div>
+</section>
+
+<section class="page" id="subjects">
+  <div class="card" style="margin-bottom:16px"><h2>Subjects & chapter tracker</h2><p class="muted small">Starter topics are examples, not a confirmed 2027 official syllabus. Add, rename or remove chapters to match the latest UET syllabus and your textbooks.</p></div>
+  <div class="grid subject-grid" id="subjectCards"></div>
+  <div class="card" style="margin-top:16px"><h2>Add a chapter / topic</h2><div class="formrow"><div class="field"><label>Subject</label><select id="chapterSubject"><option>Mathematics</option><option>Physics</option><option>Computer Science</option><option>English</option></select></div><div class="field"><label>Chapter or topic</label><input id="chapterName" class="input" placeholder="e.g. Differentiation"></div></div><button onclick="addChapter()">Add chapter</button></div>
+</section>
+
+<section class="page" id="timer">
+  <div class="grid layout">
+    <div class="card timer"><span class="pill" id="timerMode">FOCUS SESSION</span><div class="clock" id="clock">25:00</div><div class="muted small" id="timerCaption">Stay focused. One task at a time.</div><div class="actions" style="justify-content:center;margin-top:18px"><button id="timerStart" onclick="toggleTimer()">Start</button><button class="secondary" onclick="resetTimer()">Reset</button><button class="secondary" onclick="setBreak()">Break 5m</button></div><div class="field" style="max-width:180px;margin:22px auto 0"><label>Focus duration (minutes)</label><input class="input" id="focusMinutes" type="number" min="5" max="120" value="25" onchange="resetTimer()"></div></div>
+    <div class="card"><h2>Focus session tips</h2><p class="muted small">1. Choose one small task before starting.<br><br>2. Keep your phone away and close unrelated tabs.<br><br>3. When the timer ends, record what you completed.<br><br>4. Take a short break between sessions.</p><div class="notice">Study time is added to your daily total when a focus session finishes. Keep this tab open while the timer runs.</div></div>
+  </div>
+</section>
+
+<section class="page" id="resources">
+  <div class="card"><h2>Free learning resources</h2><p class="muted small">Curated starting points. Some links open search results so you can choose the relevant chapter and teacher. Always follow the latest official UET syllabus.</p><div id="resourceList"></div><div class="notice">Use your Intermediate textbooks and STEP book as core practice material. Videos are for concept clarity; solve MCQs yourself afterwards.</div></div>
+</section>
+
+<section class="page" id="progress">
+  <div class="grid layout">
+    <div class="card"><h2>Record a mock test</h2><div class="formrow"><div class="field"><label>Score (out of 400)</label><input id="mockScore" class="input" type="number" min="0" max="400" placeholder="e.g. 186"></div><div class="field"><label>Test date</label><input id="mockDate" class="input" type="date"></div></div><button onclick="addMock()">Save mock score</button><div id="mockHistory" style="margin-top:15px"></div></div>
+    <div class="card"><h2>Record MCQ practice</h2><div class="formrow"><div class="field"><label>Attempted</label><input id="mcqAttempt" class="input" type="number" min="0" placeholder="e.g. 50"></div><div class="field"><label>Correct</label><input id="mcqCorrect" class="input" type="number" min="0" placeholder="e.g. 38"></div></div><div class="field"><label>Subject</label><select id="mcqSubject" class="input"><option>Mathematics</option><option>Physics</option><option>Computer Science</option><option>English</option></select></div><button onclick="addMcq()">Save MCQ result</button><div id="accuracy" class="notice">Your accuracy will appear here after your first entry.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Mock test trend</h2><div class="chartbar" id="scoreChart"></div><p class="muted small">Your goal is 300/400. Compare your scores over time rather than judging yourself by one test.</p></div>
+</section>
+
+<section class="page" id="settings">
+  <div class="grid layout">
+    <div class="card"><h2>Study reminders</h2><p class="muted small">Set a daily reminder. Browser notifications generally work only while this app is open and the browser is allowed to send notifications.</p><div class="field"><label>Daily reminder time</label><input id="reminderTime" type="time" class="input" value="18:00"></div><div class="field"><label>Reminder message</label><input id="reminderMessage" class="input" value="Time for your ECAT study session. Start with one focused task!"></div><div class="actions"><button onclick="saveReminder()">Save reminder</button><button class="secondary" onclick="enableNotifications()">Enable notifications</button></div><div id="reminderStatus" class="notice">Reminder is not set yet.</div></div>
+    <div class="card"><h2>Your study settings</h2><div class="field"><label>Daily study goal (minutes)</label><input id="dailyGoal" class="input" type="number" min="15" value="225"></div><button onclick="saveGoal()">Save daily goal</button><div class="field" style="margin-top:20px"><label>Backup / restore your data</label><div class="actions"><button class="secondary" onclick="exportData()">Download backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"></div></div><div class="notice">Your records are stored locally in this browser. Download a backup regularly, especially before clearing browser data or changing computers.</div><button class="secondary" style="margin-top:10px" onclick="resetAll()">Reset all app data</button></div>
+  </div>
+</section>
+<div class="footer">ECAT Study Companion • Your progress is saved on this device • Keep learning, keep improving.</div>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const defaults={
+ tasks:[
+  {id:1,name:"Mathematics: Functions / current topic + 20 MCQs",subject:"Mathematics",duration:75,done:false},
+  {id:2,name:"Physics: Vectors and Scalars + 20 MCQs",subject:"Physics",duration:65,done:false},
+  {id:3,name:"Computer Science: textbook topic + 20 MCQs",subject:"Computer Science",duration:55,done:false},
+  {id:4,name:"English: grammar practice",subject:"English",duration:20,done:false},
+  {id:5,name:"Revise formulas and review mistakes",subject:"Revision",duration:30,done:false}
+ ],
+ chapters:[
+  ["Mathematics","Functions and graphs"],["Mathematics","Trigonometry"],["Mathematics","Differentiation"],["Mathematics","Integration"],
+  ["Physics","Vectors and scalars"],["Physics","Motion and force"],["Physics","Work and energy"],["Physics","Waves"],
+  ["Computer Science","Number systems"],["Computer Science","Programming fundamentals"],["Computer Science","Algorithms and logic"],
+  ["English","Grammar"],["English","Vocabulary"],["English","Comprehension"]
+ ].map((x,i)=>({id:i+1,subject:x[0],name:x[1],done:false})),
+ mocks:[],mcqs:[],studyMinutes:{},reminderTime:"18:00",reminderMessage:"Time for your ECAT study session. Start with one focused task!",dailyGoal:225
+};
+let data=load();function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem("ecatCompanion")||"{}")}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem("ecatCompanion",JSON.stringify(data));render()}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));}
+document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)showPage(b.dataset.page)});
+function taskHtml(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div style="flex:1"><div class="task-title">${esc(t.name)}</div><div class="task-meta">${esc(t.subject)} · ${t.duration} min</div></div><button class="ghost" onclick="deleteTask(${t.id})" title="Delete">✕</button></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function deleteTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
+function addTask(){let n=document.getElementById("taskName").value.trim();if(!n)return toast("Enter a task name first.");data.tasks.push({id:Date.now(),name:n,subject:document.getElementById("taskSubject").value,duration:Math.max(5,+document.getElementById("taskDuration").value||30),done:false});document.getElementById("taskName").value="";save();toast("Task added.")}
+function addChapter(){let n=document.getElementById("chapterName").value.trim();if(!n)return toast("Enter a chapter name.");data.chapters.push({id:Date.now(),subject:document.getElementById("chapterSubject").value,name:n,done:false});document.getElementById("chapterName").value="";save();toast("Chapter added.")}
+function toggleChapter(id){let c=data.chapters.find(x=>x.id===id);if(c)c.done=!c.done;save()}
+function deleteChapter(id){data.chapters=data.chapters.filter(x=>x.id!==id);save()}
+function render(){
+ let tasks=data.tasks,done=tasks.filter(x=>x.done).length;
+ document.getElementById("dashTasks").innerHTML=tasks.length?tasks.map(taskHtml).join(""):'<div class="empty">No tasks yet. Add one in your planner.</div>';
+ document.getElementById("taskList").innerHTML=tasks.length?tasks.map(taskHtml).join(""):'<div class="empty">No tasks yet.</div>';
+ document.getElementById("taskCount").textContent=done+"/"+tasks.length;
+ let mins=data.studyMinutes[todayKey()]||0;document.getElementById("todayTime").textContent=mins>=60?Math.floor(mins/60)+"h "+mins%60+"m":mins+"m";
+ document.getElementById("mcqCount").textContent=data.mcqs.reduce((a,x)=>a+x.attempt,0);
+ document.getElementById("latestScore").textContent=data.mocks.length?data.mocks[data.mocks.length-1].score+"/400":"—";
+ let subs=["Mathematics","Physics","Computer Science","English"];
+ document.getElementById("dashSubjects").innerHTML=subs.map(s=>{let a=data.chapters.filter(c=>c.subject===s),d=a.filter(c=>c.done).length,p=a.length?Math.round(d/a.length*100):0;return `<div class="subject-row"><div class="subject-head"><b>${s}</b><span>${d}/${a.length}</span></div><div class="progress"><span style="width:${p}%"></span></div></div>`}).join("");
+ document.getElementById("subjectCards").innerHTML=subs.map((s,i)=>{let a=data.chapters.filter(c=>c.subject===s),d=a.filter(c=>c.done).length,colors=["#315ee8","#16845b","#8856c7","#c47a20"];return `<div class="card subject-card" style="--accent:${colors[i]}"><h2>${s}</h2><div class="big">${a.length?Math.round(d/a.length*100):0}%</div><div class="muted small">${d} of ${a.length} topics completed</div><div class="progress" style="margin:12px 0"><span style="width:${a.length?d/a.length*100:0}%;background:${colors[i]}"></span></div>${a.map(c=>`<div class="task ${c.done?'done':''}"><input type="checkbox" ${c.done?'checked':''} onchange="toggleChapter(${c.id})"><div style="flex:1" class="task-title">${esc(c.name)}</div><button class="ghost" onclick="deleteChapter(${c.id})">✕</button></div>`).join("")||'<div class="empty">Add your first topic below.</div>'}</div>`}).join("");
+ renderMocks();renderMcqs();
+}
+function addMock(){let score=+document.getElementById("mockScore").value,date=document.getElementById("mockDate").value||todayKey();if(!Number.isFinite(score)||score<0||score>400)return toast("Enter a score between 0 and 400.");data.mocks.push({score,date});data.mocks.sort((a,b)=>a.date.localeCompare(b.date));document.getElementById("mockScore").value="";save();toast("Mock score saved.")}
+function renderMocks(){document.getElementById("mockHistory").innerHTML=data.mocks.length?data.mocks.slice().reverse().map(m=>`<div class="resource"><span><b>${m.score}/400</b> <span class="muted small">${m.date}</span></span><span class="pill">${(m.score/4).toFixed(1)}%</span></div>`).join(""):'<div class="empty">No mock tests recorded yet.</div>';let last=data.mocks.slice(-6);document.getElementById("scoreChart").innerHTML=last.length?last.map(m=>`<div class="barcol"><div class="bar" style="height:${Math.max(3,m.score/400*115)}px" title="${m.score}/400"></div>${m.score}<br>${m.date.slice(5)}</div>`).join(""):'<div class="empty" style="width:100%">Record mock scores to see your trend.</div>'}
+function addMcq(){let a=+document.getElementById("mcqAttempt").value,c=+document.getElementById("mcqCorrect").value;if(!Number.isInteger(a)||!Number.isInteger(c)||a<1||c<0||c>a)return toast("Enter valid attempts and correct answers.");data.mcqs.push({attempt:a,correct:c,subject:document.getElementById("mcqSubject").value,date:todayKey()});save();document.getElementById("mcqAttempt").value="";document.getElementById("mcqCorrect").value="";toast("MCQ result saved.")}
+function renderMcqs(){let a=data.mcqs.reduce((s,x)=>s+x.attempt,0),c=data.mcqs.reduce((s,x)=>s+x.correct,0);document.getElementById("accuracy").textContent=a?`Overall accuracy: ${Math.round(c/a*100)}% (${c} correct out of ${a} attempted).`:"Your accuracy will appear here after your first entry."}
+const resources=[
+ ["Mathematics","Khan Academy — maths concepts","https://www.khanacademy.org/math"],
+ ["Mathematics","Mathsflix / Hashim Zia — ECAT lecture search","https://www.youtube.com/results?search_query=Mathsflix+Hashim+Zia+ECAT"],
+ ["Physics","Physics Ka Manjan — ECAT topic search","https://www.youtube.com/results?search_query=Physics+Ka+Manjan+ECAT"],
+ ["Physics","Khan Academy — physics lessons","https://www.khanacademy.org/science/physics"],
+ ["Computer Science","CS50 — free computer science course","https://cs50.harvard.edu/x/"],
+ ["Computer Science","ICS Computer Science ECAT MCQs search","https://www.youtube.com/results?search_query=ICS+Computer+Science+ECAT+MCQs"],
+ ["English","BBC Learning English","https://www.bbc.co.uk/learningenglish"],
+ ["English","Khan Academy — grammar","https://www.khanacademy.org/humanities/grammar"],
+ ["Textbooks","eLearn Punjab — digital textbooks","https://www.elearn.gov.pk/"],
+ ["Official","UET ECAT portal — check latest dates and syllabus","https://ecat.uet.edu.pk/"],
+ ["Official","UET Admissions portal","https://admission.uet.edu.pk/"]
+];
+document.getElementById("resourceList").innerHTML=resources.map(r=>`<div class="resource"><div><b style="font-size:13px">${r[0]}</b><div class="muted small">${r[1]}</div></div><a href="${r[2]}" target="_blank" rel="noopener">Open ↗</a></div>`).join("");
+function saveGoal(){data.dailyGoal=Math.max(15,+document.getElementById("dailyGoal").value||225);save();toast("Daily goal saved.")}
+function saveReminder(){data.reminderTime=document.getElementById("reminderTime").value;data.reminderMessage=document.getElementById("reminderMessage").value;save();document.getElementById("reminderStatus").textContent="Daily reminder saved for "+data.reminderTime+". Keep this app open for the reminder to trigger.";toast("Reminder saved.")}
+async function enableNotifications(){if(!("Notification"in window)){toast("This browser does not support notifications.");return}let p=await Notification.requestPermission();document.getElementById("reminderStatus").textContent=p==="granted"?"Notifications enabled. Keep this tab open at your reminder time.":"Notifications not enabled. Check browser site permissions.";toast(p==="granted"?"Notifications enabled.":"Permission not granted.");}
+let lastReminder="";
+function checkReminder(){if(!data.reminderTime)return;let now=new Date(),key=todayKey()+" "+now.toTimeString().slice(0,5);if(now.toTimeString().slice(0,5)===data.reminderTime&&lastReminder!==key){lastReminder=key;let msg=data.reminderMessage||"Time for ECAT study.";if("Notification"in window&&Notification.permission==="granted")new Notification("ECAT Study Companion",{body:msg});else toast("Study reminder: "+msg)}}
+setInterval(checkReminder,20000);
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ecat-study-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.tasks||!x.chapters)throw 0;data={...structuredClone(defaults),...x};save();toast("Backup imported.")}catch(err){toast("That backup file is not valid.")}};r.readAsText(f)}
+function resetAll(){if(confirm("Delete all your ECAT app data from this browser? Download a backup first if needed.")){localStorage.removeItem("ecatCompanion");data=structuredClone(defaults);save();toast("App data reset.")}}
+let remaining=25*60,interval=null,focusStart=null;
+function updateClock(){document.getElementById("clock").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+function toggleTimer(){if(interval){clearInterval(interval);interval=null;document.getElementById("timerStart").textContent="Resume";return}if(!focusStart)focusStart=Date.now();document.getElementById("timerStart").textContent="Pause";interval=setInterval(()=>{remaining--;updateClock();if(remaining<=0){clearInterval(interval);interval=null;let mins=Math.max(1,Math.round((Date.now()-focusStart)/60000));data.studyMinutes[todayKey()]=(data.studyMinutes[todayKey()]||0)+mins;focusStart=null;document.getElementById("timerStart").textContent="Start";save();toast("Focus session complete! Take a short break.");if("Notification"in window&&Notification.permission==="granted")new Notification("Focus session complete",{body:"Great work. Take a short break."})}},1000)}
+function resetTimer(){if(interval)clearInterval(interval);interval=null;focusStart=null;remaining=Math.max(5,+document.getElementById("focusMinutes").value||25)*60;document.getElementById("timerStart").textContent="Start";document.getElementById("timerMode").textContent="FOCUS SESSION";document.getElementById("timerCaption").textContent="Stay focused. One task at a time.";updateClock()}
+function setBreak(){if(interval)clearInterval(interval);interval=null;focusStart=null;remaining=5*60;document.getElementById("timerStart").textContent="Start";document.getElementById("timerMode").textContent="SHORT BREAK";document.getElementById("timerCaption").textContent="Rest your eyes, stretch and drink water.";updateClock()}
+function init(){let h=new Date().getHours();document.getElementById("greeting").textContent=h<12?"Good morning!":h<18?"Good afternoon!":"Good evening!";document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("dailyGoal").value=data.dailyGoal;document.getElementById("reminderTime").value=data.reminderTime||"18:00";document.getElementById("reminderMessage").value=data.reminderMessage||defaults.reminderMessage;document.getElementById("mockDate").value=todayKey();resetTimer();render();document.getElementById("reminderStatus").textContent=data.reminderTime?"Daily reminder set for "+data.reminderTime+". Keep this app open.":"Reminder is not set yet."}
+init();
+</script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</body></html>
