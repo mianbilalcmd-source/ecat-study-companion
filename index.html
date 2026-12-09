@@ -26,8 +26,10 @@
     <button class="nav active" data-page="dashboard">▦ &nbsp; Dashboard</button>
     <button class="nav" data-page="planner">☑ &nbsp; Study planner</button>
     <button class="nav" data-page="subjects">▤ &nbsp; Subjects & chapters</button>
+<button class="nav" data-page="practice">✓ &nbsp; MCQ practice</button>
     <button class="nav" data-page="timer">◷ &nbsp; Focus timer</button>
     <button class="nav" data-page="resources">↗ &nbsp; Free resources</button>
+<button class="nav" data-page="tutor">✦ &nbsp; AI tutor</button>
     <button class="nav" data-page="progress">▥ &nbsp; Progress & scores</button>
     <button class="nav" data-page="settings">⚙ &nbsp; Reminders & settings</button>
   </nav>
@@ -66,6 +68,24 @@
   <div class="card" style="margin-top:16px"><h2>Add a chapter / topic</h2><div class="formrow"><div class="field"><label>Subject</label><select id="chapterSubject"><option>Mathematics</option><option>Physics</option><option>Computer Science</option><option>English</option></select></div><div class="field"><label>Chapter or topic</label><input id="chapterName" class="input" placeholder="e.g. Differentiation"></div></div><button onclick="addChapter()">Add chapter</button></div>
 </section>
 
+
+<section class="page" id="practice">
+  <div class="grid layout">
+    <div class="card">
+      <h2>ECAT MCQ practice</h2>
+      <p class="muted small">A small starter question bank to practise the quiz flow. It is not a complete syllabus bank; verify topics against the latest UET syllabus.</p>
+      <div class="field"><label>Choose subject</label><select id="quizSubject" class="input"><option>All subjects</option><option>Mathematics</option><option>Physics</option><option>Computer Science</option><option>English</option></select></div>
+      <div class="actions"><button onclick="startQuiz()">Start 10-question quiz</button><button class="secondary" onclick="showPage('tutor')">Ask tutor about a topic</button></div>
+      <div id="quizArea" style="margin-top:16px"><div class="empty">Choose a subject and start a practice quiz.</div></div>
+    </div>
+    <div class="card">
+      <h2>How to use practice</h2>
+      <p class="muted small">Attempt each question without looking up the answer. Read the explanation after answering, then ask the AI tutor to explain any concept you still find confusing.</p>
+      <div class="notice">Quiz questions are practice examples, not official or predicted ECAT questions. Use your textbooks and STEP book for broader coverage.</div>
+    </div>
+  </div>
+</section>
+
 <section class="page" id="timer">
   <div class="grid layout">
     <div class="card timer"><span class="pill" id="timerMode">FOCUS SESSION</span><div class="clock" id="clock">25:00</div><div class="muted small" id="timerCaption">Stay focused. One task at a time.</div><div class="actions" style="justify-content:center;margin-top:18px"><button id="timerStart" onclick="toggleTimer()">Start</button><button class="secondary" onclick="resetTimer()">Reset</button><button class="secondary" onclick="setBreak()">Break 5m</button></div><div class="field" style="max-width:180px;margin:22px auto 0"><label>Focus duration (minutes)</label><input class="input" id="focusMinutes" type="number" min="5" max="120" value="25" onchange="resetTimer()"></div></div>
@@ -85,7 +105,38 @@
   <div class="card" style="margin-top:16px"><h2>Mock test trend</h2><div class="chartbar" id="scoreChart"></div><p class="muted small">Your goal is 300/400. Compare your scores over time rather than judging yourself by one test.</p></div>
 </section>
 
+<section class="page" id="tutor">
+  <div class="grid layout">
+    <div class="card">
+      <h2>Ask your ECAT tutor</h2>
+      <p class="muted small">Ask for a concept explanation, a worked example, a revision plan, or help understanding an MCQ. The tutor is configured through a secure server function.</p>
+      <div class="field"><label>Subject</label><select id="tutorSubject" class="input"><option>Mathematics</option><option>Physics</option><option>Computer Science</option><option>English</option></select></div>
+      <div class="field"><label>Your question</label><textarea id="tutorQuestion" class="input" rows="4" placeholder="Explain differentiation from the basics, then give me 3 ECAT-style examples."></textarea></div>
+      <button onclick="askTutor()">Ask tutor</button>
+      <div id="tutorAnswer" class="notice" style="white-space:pre-wrap;margin-top:14px">Your tutor's explanation will appear here.</div>
+    </div>
+    <div class="card">
+      <h2>Daily learning routine</h2>
+      <div class="task"><div><b class="task-title">1. Learn</b><div class="task-meta">Study one concept from your textbook or free lecture.</div></div></div>
+      <div class="task"><div><b class="task-title">2. Practise</b><div class="task-meta">Solve MCQs without looking at the answer.</div></div></div>
+      <div class="task"><div><b class="task-title">3. Explain</b><div class="task-meta">Ask the tutor to explain what you got wrong.</div></div></div>
+      <div class="task"><div><b class="task-title">4. Review</b><div class="task-meta">Record weak topics and revise them after a few days.</div></div></div>
+      <div class="notice">AI answers should be checked against your prescribed textbook and the latest official UET syllabus.</div>
+    </div>
+  </div>
+</section>
+
 <section class="page" id="settings">
+  <div class="card" style="margin-bottom:16px">
+    <h2>Cloud account & device sync</h2>
+    <p class="muted small">Create one account and sign in with the same email on your laptop and Android phone. Your planner, chapters, mock scores and MCQ records will sync through your private cloud record.</p>
+    <div id="cloudStatus" class="notice">Cloud sync is not configured yet. Add your Supabase project details in config.js and run the SQL setup file.</div>
+    <div class="formrow">
+      <div class="field"><label>Email</label><input id="authEmail" class="input" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input id="authPassword" class="input" type="password" placeholder="At least 6 characters"></div>
+    </div>
+    <div class="actions"><button onclick="signUpUser()">Create account</button><button class="secondary" onclick="signInUser()">Sign in</button><button class="secondary" onclick="signOutUser()">Sign out</button><button class="secondary" onclick="syncNow()">Sync now</button></div>
+  </div>
   <div class="grid layout">
     <div class="card"><h2>Study reminders</h2><p class="muted small">Set a daily reminder. Browser notifications generally work only while this app is open and the browser is allowed to send notifications.</p><div class="field"><label>Daily reminder time</label><input id="reminderTime" type="time" class="input" value="18:00"></div><div class="field"><label>Reminder message</label><input id="reminderMessage" class="input" value="Time for your ECAT study session. Start with one focused task!"></div><div class="actions"><button onclick="saveReminder()">Save reminder</button><button class="secondary" onclick="enableNotifications()">Enable notifications</button></div><div id="reminderStatus" class="notice">Reminder is not set yet.</div></div>
     <div class="card"><h2>Your study settings</h2><div class="field"><label>Daily study goal (minutes)</label><input id="dailyGoal" class="input" type="number" min="15" value="225"></div><button onclick="saveGoal()">Save daily goal</button><div class="field" style="margin-top:20px"><label>Backup / restore your data</label><div class="actions"><button class="secondary" onclick="exportData()">Download backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"></div></div><div class="notice">Your records are stored locally in this browser. Download a backup regularly, especially before clearing browser data or changing computers.</div><button class="secondary" style="margin-top:10px" onclick="resetAll()">Reset all app data</button></div>
@@ -93,6 +144,8 @@
 </section>
 <div class="footer">ECAT Study Companion • Your progress is saved on this device • Keep learning, keep improving.</div>
 </main></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
 <script>
 const defaults={
  tasks:[
@@ -111,7 +164,7 @@ const defaults={
  mocks:[],mcqs:[],studyMinutes:{},reminderTime:"18:00",reminderMessage:"Time for your ECAT study session. Start with one focused task!",dailyGoal:225
 };
 let data=load();function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem("ecatCompanion")||"{}")}}catch(e){return structuredClone(defaults)}}
-function save(){localStorage.setItem("ecatCompanion",JSON.stringify(data));render()}
+function save(){localStorage.setItem("ecatCompanion",JSON.stringify(data));render();queueCloudSync()}
 function todayKey(){return new Date().toISOString().slice(0,10)}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
 function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));}
@@ -170,7 +223,145 @@ function toggleTimer(){if(interval){clearInterval(interval);interval=null;docume
 function resetTimer(){if(interval)clearInterval(interval);interval=null;focusStart=null;remaining=Math.max(5,+document.getElementById("focusMinutes").value||25)*60;document.getElementById("timerStart").textContent="Start";document.getElementById("timerMode").textContent="FOCUS SESSION";document.getElementById("timerCaption").textContent="Stay focused. One task at a time.";updateClock()}
 function setBreak(){if(interval)clearInterval(interval);interval=null;focusStart=null;remaining=5*60;document.getElementById("timerStart").textContent="Start";document.getElementById("timerMode").textContent="SHORT BREAK";document.getElementById("timerCaption").textContent="Rest your eyes, stretch and drink water.";updateClock()}
 function init(){let h=new Date().getHours();document.getElementById("greeting").textContent=h<12?"Good morning!":h<18?"Good afternoon!":"Good evening!";document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("dailyGoal").value=data.dailyGoal;document.getElementById("reminderTime").value=data.reminderTime||"18:00";document.getElementById("reminderMessage").value=data.reminderMessage||defaults.reminderMessage;document.getElementById("mockDate").value=todayKey();resetTimer();render();document.getElementById("reminderStatus").textContent=data.reminderTime?"Daily reminder set for "+data.reminderTime+". Keep this app open.":"Reminder is not set yet."}
+
+
+const quizBank = [
+ {s:"Mathematics",q:"If f(x)=x²−3x, then f′(x) is:",o:["2x−3","x−3","2x+3","x²−3"],a:0,e:"Differentiate term by term: d(x²)/dx=2x and d(−3x)/dx=−3."},
+ {s:"Mathematics",q:"The value of sin²θ + cos²θ is:",o:["0","1","2","tan θ"],a:1,e:"This is the fundamental Pythagorean trigonometric identity."},
+ {s:"Mathematics",q:"The derivative of eˣ is:",o:["xeˣ","eˣ","ln x","1/x"],a:1,e:"The exponential function eˣ is its own derivative."},
+ {s:"Mathematics",q:"If log₁₀(1000)=x, then x equals:",o:["2","3","10","100"],a:1,e:"10³=1000, so log₁₀(1000)=3."},
+ {s:"Physics",q:"The SI unit of momentum is:",o:["N","kg m s⁻¹","J","W"],a:1,e:"Momentum p=mv, so its SI unit is kg·m/s."},
+ {s:"Physics",q:"The slope of a velocity-time graph represents:",o:["Displacement","Acceleration","Force","Momentum"],a:1,e:"Acceleration is the rate of change of velocity, i.e. the slope of a v-t graph."},
+ {s:"Physics",q:"For a resistor, Ohm's law is:",o:["V=IR","P=VI²","I=VR","R=VI"],a:0,e:"Ohm's law states that V=IR for a conductor at constant physical conditions."},
+ {s:"Computer Science",q:"Which number system uses only 0 and 1?",o:["Decimal","Octal","Binary","Hexadecimal"],a:2,e:"Binary is base 2 and uses the digits 0 and 1."},
+ {s:"Computer Science",q:"Which of these is a high-level programming language?",o:["Machine code","Assembly","Python","Binary"],a:2,e:"Python is a high-level programming language."},
+ {s:"Computer Science",q:"An algorithm is best described as:",o:["A computer brand","A finite sequence of steps to solve a problem","A storage device","A programming error"],a:1,e:"An algorithm is a finite, well-defined sequence of steps for solving a problem."},
+ {s:"English",q:"Choose the grammatically correct sentence:",o:["She go to school.","She goes to school.","She going to school.","She gone to school."],a:1,e:"With third-person singular subject 'she' in the simple present, use 'goes'."},
+ {s:"English",q:"Choose the synonym of 'brief':",o:["Lengthy","Concise","Unclear","Distant"],a:1,e:"Brief means short; concise is a close synonym."}
+];
+let activeQuiz=[],quizIndex=0,quizCorrect=0,quizAnswered=false;
+function startQuiz(){
+ const s=document.getElementById("quizSubject").value;
+ let pool=quizBank.filter(x=>s==="All subjects"||x.s===s);
+ activeQuiz=pool.sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
+ quizIndex=0;quizCorrect=0;quizAnswered=false;renderQuiz();
+}
+function renderQuiz(){
+ const area=document.getElementById("quizArea");
+ if(quizIndex>=activeQuiz.length){
+   const attempted=activeQuiz.length,percent=Math.round(quizCorrect/attempted*100);
+   area.innerHTML=`<div class="pill">QUIZ COMPLETE</div><h2 style="margin-top:12px">${quizCorrect}/${attempted} correct</h2><div class="progress"><span style="width:${percent}%"></span></div><p class="muted small">Accuracy: ${percent}%. Review incorrect answers and revisit the topic.</p><button onclick="startQuiz()">Try again</button>`;
+   const subject=document.getElementById("quizSubject").value==="All subjects"?"Mixed practice":document.getElementById("quizSubject").value;
+   data.mcqs.push({attempt:attempted,correct:quizCorrect,subject,date:todayKey()});
+   localStorage.setItem("ecatCompanion",JSON.stringify(data));queueCloudSync();render();return;
+ }
+ const q=activeQuiz[quizIndex];quizAnswered=false;
+ area.innerHTML=`<div class="subject-head"><span class="pill">${esc(q.s)}</span><span class="muted small">Question ${quizIndex+1} of ${activeQuiz.length}</span></div><h3 style="margin:14px 0">${esc(q.q)}</h3>${q.o.map((v,i)=>`<button class="secondary" style="display:block;width:100%;text-align:left;margin:8px 0" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${esc(v)}</button>`).join("")}<div id="quizFeedback"></div>`;
+}
+function answerQuiz(choice){
+ if(quizAnswered)return;quizAnswered=true;
+ const q=activeQuiz[quizIndex],correct=choice===q.a;if(correct)quizCorrect++;
+ const fb=document.getElementById("quizFeedback");
+ fb.innerHTML=`<div class="notice" style="background:${correct?'#e9f8f0':'#fff1ed'};color:${correct?'#166443':'#9b3d20'}"><b>${correct?'Correct!':'Not quite.'}</b><br>${esc(q.e)}</div><button style="margin-top:12px" onclick="quizIndex++;renderQuiz()">${quizIndex===activeQuiz.length-1?'See result':'Next question'}</button>`;
+}
+
+// --- Cloud sync and tutor upgrade ---
+let supabaseClient = null, signedInUser = null, syncTimer = null, lastCloudUpdate = null;
+function cloudConfigured(){
+  return window.ECAT_CONFIG && ECAT_CONFIG.SUPABASE_URL && ECAT_CONFIG.SUPABASE_ANON_KEY &&
+    !ECAT_CONFIG.SUPABASE_URL.includes("YOUR_") && !ECAT_CONFIG.SUPABASE_ANON_KEY.includes("YOUR_");
+}
+function setCloudStatus(msg){const el=document.getElementById("cloudStatus");if(el)el.textContent=msg;}
+function initCloud(){
+  if(!cloudConfigured() || !window.supabase){setCloudStatus("Cloud sync setup needed: add your Supabase URL and publishable/anon key in config.js, then run supabase/setup.sql.");return;}
+  try{
+    supabaseClient=window.supabase.createClient(ECAT_CONFIG.SUPABASE_URL,ECAT_CONFIG.SUPABASE_ANON_KEY);
+    supabaseClient.auth.getSession().then(({data})=>{
+      if(data.session){signedInUser=data.session.user;loadCloudData();}
+      else setCloudStatus("Cloud is connected. Create an account or sign in to sync between devices.");
+    });
+    supabaseClient.auth.onAuthStateChange((_event,session)=>{
+      signedInUser=session?.user||null;
+      if(signedInUser)loadCloudData();
+      else setCloudStatus("Signed out. Your current data remains saved on this device.");
+    });
+  }catch(e){setCloudStatus("Could not initialize cloud connection. Check config.js.");}
+}
+async function signUpUser(){
+  if(!supabaseClient)return toast("Cloud setup is not complete yet.");
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  if(!email||password.length<6)return toast("Enter an email and a password of at least 6 characters.");
+  const {data:res,error}=await supabaseClient.auth.signUp({email,password});
+  if(error)return toast(error.message);
+  if(res.session){signedInUser=res.user;await pushCloudData();toast("Account created and signed in.");}
+  else toast("Account created. Check your email to confirm, then sign in.");
+}
+async function signInUser(){
+  if(!supabaseClient)return toast("Cloud setup is not complete yet.");
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  const {data:res,error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error)return toast(error.message);
+  signedInUser=res.user;await loadCloudData();toast("Signed in. Cloud sync is active.");
+}
+async function signOutUser(){if(supabaseClient)await supabaseClient.auth.signOut();signedInUser=null;setCloudStatus("Signed out. Local data is still on this device.");}
+async function loadCloudData(){
+  if(!supabaseClient||!signedInUser)return;
+  setCloudStatus("Signing in and loading your cloud progress…");
+  const {data:row,error}=await supabaseClient.from("study_data").select("data,updated_at").eq("user_id",signedInUser.id).maybeSingle();
+  if(error){setCloudStatus("Cloud read failed: "+error.message+" Check that setup.sql was run.");return;}
+  if(row&&row.data){
+    const localHasData=(data.tasks?.length||0)+(data.chapters?.length||0)+(data.mocks?.length||0)+(data.mcqs?.length||0)>0;
+    const localRaw=localStorage.getItem("ecatCompanion");
+    if(!localRaw || !localHasData){data={...structuredClone(defaults),...row.data};localStorage.setItem("ecatCompanion",JSON.stringify(data));render();}
+    else if(!lastCloudUpdate){ // First sign-in on a device with local work: preserve local work and upload it.
+      await pushCloudData();
+    }
+    lastCloudUpdate=row.updated_at;
+  }else{
+    await pushCloudData();
+  }
+  setCloudStatus("Signed in as "+signedInUser.email+". Cloud sync is connected on this device.");
+  subscribeCloudChanges();
+}
+async function pushCloudData(){
+  if(!supabaseClient||!signedInUser)return;
+  const now=new Date().toISOString();
+  const {error}=await supabaseClient.from("study_data").upsert({user_id:signedInUser.id,data:data,updated_at:now},{onConflict:"user_id"});
+  if(error){setCloudStatus("Cloud save failed: "+error.message);return;}
+  lastCloudUpdate=now;setCloudStatus("Synced just now · "+signedInUser.email);
+}
+function queueCloudSync(){if(!signedInUser||!supabaseClient)return;clearTimeout(syncTimer);syncTimer=setTimeout(pushCloudData,900);}
+async function syncNow(){if(!signedInUser)return toast("Sign in first on this device.");await pushCloudData();toast("Cloud sync requested.");}
+let cloudChannel=null;
+function subscribeCloudChanges(){
+  if(!supabaseClient||!signedInUser)return;
+  if(cloudChannel)supabaseClient.removeChannel(cloudChannel);
+  cloudChannel=supabaseClient.channel("study-data-"+signedInUser.id).on("postgres_changes",
+    {event:"UPDATE",schema:"public",table:"study_data",filter:"user_id=eq."+signedInUser.id},
+    payload=>{
+      const row=payload.new;
+      if(row?.data&&row.updated_at!==lastCloudUpdate){
+        data={...structuredClone(defaults),...row.data};localStorage.setItem("ecatCompanion",JSON.stringify(data));lastCloudUpdate=row.updated_at;render();
+        setCloudStatus("Updated from your other device · "+new Date(row.updated_at).toLocaleTimeString());
+      }
+    }).subscribe();
+}
+async function askTutor(){
+  const q=document.getElementById("tutorQuestion").value.trim(),subject=document.getElementById("tutorSubject").value,box=document.getElementById("tutorAnswer");
+  if(!q)return toast("Write your question first.");
+  box.textContent="Your tutor is preparing an explanation…";
+  try{
+    const response=await fetch("/.netlify/functions/tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,subject,level:"Intermediate / ECAT",target:"300 out of 400"})});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||"Tutor service is not configured.");
+    box.textContent=result.answer||"No answer returned.";
+  }catch(e){box.textContent="AI tutor is not connected yet. Deployment requires an OPENAI_API_KEY in Netlify environment variables. You can still use the free resources and study tracker. Details: "+e.message;}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&signedInUser)syncNow();});
+window.addEventListener("online",()=>{if(signedInUser)syncNow();});
+
 init();
+initCloud();
 </script>
 <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body></html>
